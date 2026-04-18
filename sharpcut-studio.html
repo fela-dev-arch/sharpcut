@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SharpCut Studio | Inside Our Barber Sanctuary</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0B0B0B;
+      color: #ECECEC;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --gold-primary: #C6A43F;
+      --gold-light: #E4C16A;
+      --gold-dark: #9E7B2F;
+      --black-card: #151515;
+      --black-elevated: #111111;
+      --shadow-deep: 0 25px 45px -12px rgba(0, 0, 0, 0.6);
+      --shadow-gold: 0 20px 35px -12px rgba(198, 164, 63, 0.2);
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(16px);
+      background: rgba(11, 11, 11, 0.92);
+      border-bottom: 1px solid rgba(198, 164, 63, 0.25);
+      padding: 1rem 0;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo-text {
+      font-size: 1.8rem;
+      font-weight: 700;
+      font-family: 'Cormorant Garamond', serif;
+      background: linear-gradient(135deg, #FFF, var(--gold-primary));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #E0E0E0;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--gold-primary);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--gold-primary);
+    }
+
+    /* Page Header */
+    .page-header {
+      text-align: center;
+      padding: 4rem 0 2rem;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-family: 'Cormorant Garamond', serif;
+      background: linear-gradient(135deg, #FFF, var(--gold-primary));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .page-header p {
+      color: #aaa;
+      max-width: 600px;
+      margin: 1rem auto 0;
+    }
+
+    /* Studio Story Section */
+    .studio-story {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      margin: 3rem 0;
+      align-items: center;
+    }
+
+    .story-text {
+      flex: 1;
+    }
+
+    .story-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--gold-primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .story-text p {
+      color: #ccc;
+      margin-bottom: 1rem;
+      line-height: 1.7;
+    }
+
+    .story-image {
+      flex: 1;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: var(--shadow-deep);
+    }
+
+    .story-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .story-image:hover img {
+      transform: scale(1.02);
+    }
+
+    /* Stats Section */
+    .stats-section {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 4rem 0;
+      padding: 2.5rem;
+      background: var(--black-elevated);
+      text-align: center;
+      border-top: 1px solid rgba(198, 164, 63, 0.2);
+      border-bottom: 1px solid rgba(198, 164, 63, 0.2);
+    }
+
+    .stat-item h3 {
+      font-size: 2.5rem;
+      color: var(--gold-primary);
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .stat-item p {
+      font-size: 0.85rem;
+      color: #aaa;
+      letter-spacing: 1px;
+    }
+
+    /* Team Section */
+    .team-section {
+      margin: 5rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      font-family: 'Cormorant Garamond', serif;
+      background: linear-gradient(120deg, #FFFFFF, var(--gold-primary));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .section-title h2::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 2px;
+      background: var(--gold-primary);
+      margin: 12px auto 0;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .team-card {
+      background: var(--black-card);
+      text-align: center;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(198, 164, 63, 0.2);
+    }
+
+    .team-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(198, 164, 63, 0.5);
+      box-shadow: var(--shadow-deep);
+    }
+
+    .team-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      filter: grayscale(20%);
+      transition: filter 0.3s;
+    }
+
+    .team-card:hover img {
+      filter: grayscale(0%);
+    }
+
+    .team-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.25rem;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .team-role {
+      color: var(--gold-primary);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      margin-bottom: 0.75rem;
+    }
+
+    .team-bio {
+      font-size: 0.85rem;
+      color: #aaa;
+      line-height: 1.5;
+    }
+
+    /* Interior Gallery */
+    .interior-section {
+      margin: 5rem 0;
+    }
+
+    .interior-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .interior-item {
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      border-radius: 2px;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+
+    .interior-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .interior-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .interior-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Highlights Section */
+    .highlights-section {
+      margin: 4rem 0;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .highlight-card {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      background: var(--black-elevated);
+      border-left: 2px solid var(--gold-primary);
+      transition: all 0.3s ease;
+    }
+
+    .highlight-card:hover {
+      transform: translateY(-5px);
+      background: #161616;
+    }
+
+    .highlight-card i {
+      font-size: 2rem;
+      color: var(--gold-primary);
+      margin-bottom: 1rem;
+    }
+
+    .highlight-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .highlight-card p {
+      font-size: 0.85rem;
+      color: #aaa;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      text-align: center;
+      padding: 3rem;
+      background: linear-gradient(135deg, rgba(198, 164, 63, 0.08), transparent);
+      margin: 3rem 0;
+      border: 1px solid rgba(198, 164, 63, 0.2);
+    }
+
+    .cta-section h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold-primary);
+      color: #0B0B0B;
+      padding: 12px 32px;
+      text-decoration: none;
+      font-weight: 700;
+      margin-top: 1rem;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 1.5px solid var(--gold-primary);
+      color: var(--gold-primary);
+      padding: 10px 24px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--gold-primary);
+      color: #0B0B0B;
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(198, 164, 63, 0.2);
+      margin-top: 4rem;
+      padding: 2rem 0;
+      background: #050505;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .social-icons a {
+      color: #A0A0A0;
+      font-size: 1.3rem;
+      margin-left: 1.5rem;
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: var(--gold-primary);
+    }
+
+    .copyright {
+      font-size: 0.75rem;
+      color: #777;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .interior-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+      }
+      .nav-links {
+        justify-content: center;
+      }
+      .studio-story {
+        flex-direction: column;
+      }
+      .stats-section {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .interior-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      .social-icons a {
+        margin: 0 0.75rem;
+      }
+      .container {
+        padding: 0 20px;
+      }
+      .cta-section {
+        padding: 1.5rem;
+      }
+      .cta-section h3 {
+        font-size: 1.4rem;
+      }
+    }
+
+    /* Floating WhatsApp */
+    .float-wa {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: white;
+      text-decoration: none;
+      z-index: 999;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    .float-wa:hover {
+      transform: scale(1.08);
+      background: #20b359;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo-text">SharpCut</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="sharpcut-studio.html" class="active">Studio</a></li>
+        <li><a href="sharpcut-services.html">Services</a></li>
+        <li><a href="sharpcut-portfolio.html">Portfolio</a></li>
+        <li><a href="sharpcut-reviews.html">Reviews</a></li>
+        <li><a href="sharpcut-reserve.html">Reserve</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1>The Studio</h1>
+        <p>Step inside SharpCut — where precision meets atmosphere and legacy meets modernity.</p>
+      </div>
+
+      <!-- Studio Story -->
+      <div class="studio-story">
+        <div class="story-text">
+          <h2>More Than a Chair</h2>
+          <p>SharpCut Studio was designed with one belief: <strong>environment shapes outcome</strong>. From the warm amber lighting to the custom Italian barber chairs, every detail exists to elevate your grooming ritual.</p>
+          <p>We're not a walk-in factory. We're a sanctuary for the modern gentleman — leather, steel, and the subtle hum of clippers mastered by artists. The walls tell stories of legacy cuts, and the mirrors reflect confidence restored.</p>
+          <p>📍 Located in the heart of Soho, our studio is appointment-only to preserve focus and quality. Come experience the sharp difference.</p>
+          <a href="sharpcut-reserve.html" class="btn-outline" style="margin-top: 1rem; display: inline-flex;"><i class="fas fa-calendar-alt"></i> Book a Visit</a>
+        </div>
+        <div class="story-image">
+          <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&h=450&fit=crop" alt="SharpCut Barber Chair">
+        </div>
+      </div>
+
+      <!-- Stats Section -->
+      <div class="stats-section">
+        <div class="stat-item">
+          <h3>12+</h3>
+          <p>Years of Excellence</p>
+        </div>
+        <div class="stat-item">
+          <h3>8</h3>
+          <p>Master Barbers</p>
+        </div>
+        <div class="stat-item">
+          <h3>15K+</h3>
+          <p>Cuts Completed</p>
+        </div>
+        <div class="stat-item">
+          <h3>4.9 ★</h3>
+          <p>Client Rating</p>
+        </div>
+      </div>
+
+      <!-- Meet The Artists -->
+      <div class="team-section">
+        <div class="section-title">
+          <h2>The SharpCut Collective</h2>
+        </div>
+        <div class="team-grid">
+          <div class="team-card">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop" alt="Marcus Deveraux">
+            <h3>Marcus Deveraux</h3>
+            <div class="team-role">Founder & Master Barber</div>
+            <p class="team-bio">15+ years of precision, 4th generation barber. Specializes in architectural fades and classic scissor work. Trained in London and NYC.</p>
+          </div>
+          <div class="team-card">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop" alt="Julian Cruz">
+            <h3>Julian Cruz</h3>
+            <div class="team-role">Senior Barber</div>
+            <p class="team-bio">Beard sculpting virtuoso. Known for razor-sharp lines, hot towel rituals, and precision detailing. 10+ years experience.</p>
+          </div>
+          <div class="team-card">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop" alt="Elijah Kim">
+            <h3>Elijah Kim</h3>
+            <div class="team-role">Creative Director</div>
+            <p class="team-bio">Editorial cuts, modern texture, and men's grooming innovations. Formerly at top salons in Seoul and LA.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interior Gallery -->
+      <div class="interior-section">
+        <div class="section-title">
+          <h2>Inside the Sanctuary</h2>
+        </div>
+        <div class="interior-grid">
+          <div class="interior-item">
+            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&h=450&fit=crop" alt="Barber tools arrangement">
+          </div>
+          <div class="interior-item">
+            <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&h=450&fit=crop" alt="SharpCut shop interior">
+          </div>
+          <div class="interior-item">
+            <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&h=750&fit=crop" alt="Premium barber chairs">
+          </div>
+        </div>
+      </div>
+
+      <!-- Studio Highlights -->
+      <div class="highlights-section">
+        <div class="section-title">
+          <h2>The SharpCut Experience</h2>
+        </div>
+        <div class="highlights-grid">
+          <div class="highlight-card">
+            <i class="fas fa-crown"></i>
+            <h3>Premium Chairs</h3>
+            <p>Custom hydraulic Italian chairs for ultimate comfort and posture</p>
+          </div>
+          <div class="highlight-card">
+            <i class="fas fa-music"></i>
+            <h3>Curated Vibes</h3>
+            <p>Lo-fi beats, leather ambiance, and a space designed for relaxation</p>
+          </div>
+          <div class="highlight-card">
+            <i class="fas fa-wine-glass-alt"></i>
+            <h3>Bar Service</h3>
+            <p>Complimentary whiskey, bourbon, or espresso while you wait</p>
+          </div>
+          <div class="highlight-card">
+            <i class="fas fa-spa"></i>
+            <h3>Hot Towel Ritual</h3>
+            <p>Signature steamed towel treatment with every cut and shave</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Section -->
+      <div class="cta-section">
+        <h3>Ready to experience SharpCut?</h3>
+        <p>Join the ranks of discerning gentlemen who trust us with their style.</p>
+        <a href="sharpcut-reserve.html" class="btn-primary"><i class="fas fa-calendar-check"></i> Reserve Your Chair</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div class="copyright">
+        <p>© 2025 SharpCut Barbers — Bespoke Grooming Atelier. All rights reserved.</p>
+      </div>
+      <div class="social-icons">
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/12125556789?text=Hello%20SharpCut%2C%20I'd%20like%20to%20book%20an%20appointment" class="float-wa" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+</body>
+</html>

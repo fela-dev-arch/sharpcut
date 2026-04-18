@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SharpCut Reviews | What Our Clients Say</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0B0B0B;
+      color: #ECECEC;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --gold-primary: #C6A43F;
+      --gold-light: #E4C16A;
+      --gold-dark: #9E7B2F;
+      --black-card: #151515;
+      --black-elevated: #111111;
+      --shadow-deep: 0 25px 45px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(16px);
+      background: rgba(11, 11, 11, 0.92);
+      border-bottom: 1px solid rgba(198, 164, 63, 0.25);
+      padding: 1rem 0;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo-text {
+      font-size: 1.8rem;
+      font-weight: 700;
+      font-family: 'Cormorant Garamond', serif;
+      background: linear-gradient(135deg, #FFF, var(--gold-primary));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #E0E0E0;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--gold-primary);
+    }
+
+    /* Page Header */
+    .page-header {
+      text-align: center;
+      padding: 4rem 0 2rem;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-family: 'Cormorant Garamond', serif;
+      background: linear-gradient(135deg, #FFF, var(--gold-primary));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .page-header p {
+      color: #aaa;
+      max-width: 600px;
+      margin: 1rem auto 0;
+    }
+
+    /* Rating Summary Section */
+    .rating-summary {
+      text-align: center;
+      margin: 2rem 0 3rem;
+      padding: 2rem;
+      background: var(--black-elevated);
+      border: 1px solid rgba(198, 164, 63, 0.2);
+    }
+
+    .big-rating {
+      font-size: 4.5rem;
+      color: var(--gold-primary);
+      font-weight: 700;
+      font-family: 'Cormorant Garamond', serif;
+      line-height: 1;
+    }
+
+    .stars-big {
+      color: var(--gold-primary);
+      font-size: 1.5rem;
+      margin: 0.5rem 0;
+      letter-spacing: 4px;
+    }
+
+    .rating-count {
+      color: #888;
+      font-size: 0.9rem;
+    }
+
+    .rating-bars {
+      max-width: 400px;
+      margin: 1.5rem auto 0;
+      text-align: left;
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+    }
+
+    .rating-label {
+      width: 40px;
+      color: var(--gold-primary);
+    }
+
+    .bar-container {
+      flex: 1;
+      height: 6px;
+      background: #2a2a2a;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--gold-primary);
+      width: 0%;
+    }
+
+    .rating-percent {
+      width: 35px;
+      color: #888;
+    }
+
+    /* Platform Badges */
+    .platform-badges {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+
+    .platform-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--black-card);
+      padding: 0.8rem 1.5rem;
+      border: 1px solid rgba(198, 164, 63, 0.2);
+      transition: transform 0.3s;
+    }
+
+    .platform-badge:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold-primary);
+    }
+
+    .platform-badge i {
+      font-size: 1.5rem;
+      color: var(--gold-primary);
+    }
+
+    .platform-badge span {
+      font-weight: 600;
+    }
+
+    .platform-badge small {
+      font-size: 0.7rem;
+      color: #888;
+      display: block;
+    }
+
+    /* Reviews Grid */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    .review-card {
+      background: var(--black-card);
+      padding: 1.8rem;
+      border-left: 3px solid var(--gold-primary);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .review-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-deep);
+    }
+
+    .verified-badge {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: rgba(198, 164, 63, 0.15);
+      color: var(--gold-primary);
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border-radius: 20px;
+    }
+
+    .stars {
+      color: var(--gold-primary);
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+    }
+
+    .review-text {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: #ddd;
+      margin: 1rem 0;
+      font-style: italic;
+    }
+
+    .customer-name {
+      font-weight: 700;
+      color: var(--gold-primary);
+      margin-top: 1rem;
+      font-size: 1rem;
+    }
+
+    .customer-title {
+      font-size: 0.7rem;
+      color: #888;
+      margin-top: 0.25rem;
+    }
+
+    .review-date {
+      font-size: 0.65rem;
+      color: #666;
+      margin-top: 0.75rem;
+    }
+
+    /* Featured Review */
+    .featured-review {
+      background: linear-gradient(135deg, rgba(198, 164, 63, 0.08), transparent);
+      border: 1px solid rgba(198, 164, 63, 0.3);
+      padding: 2.5rem;
+      margin: 3rem 0;
+      text-align: center;
+    }
+
+    .featured-review .stars {
+      font-size: 1.2rem;
+    }
+
+    .featured-review .review-text {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 1rem auto;
+      font-style: italic;
+    }
+
+    .featured-badge {
+      display: inline-block;
+      background: var(--gold-primary);
+      color: #0B0B0B;
+      font-size: 0.7rem;
+      padding: 4px 12px;
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+    }
+
+    /* Write Review CTA */
+    .write-review-cta {
+      text-align: center;
+      padding: 3rem;
+      background: var(--black-elevated);
+      margin: 3rem 0;
+      border: 1px dashed rgba(198, 164, 63, 0.4);
+    }
+
+    .write-review-cta h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold-primary);
+      color: #0B0B0B;
+      padding: 12px 32px;
+      text-decoration: none;
+      font-weight: 700;
+      margin-top: 1rem;
+      transition: 0.3s;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-primary);
+      padding: 10px 24px;
+      text-decoration: none;
+      font-weight: 500;
+      margin: 0 0.5rem;
+      transition: 0.3s;
+    }
+
+    .btn-outline:hover {
+      background: var(--gold-primary);
+      color: #0B0B0B;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(198, 164, 63, 0.2);
+      margin-top: 4rem;
+      padding: 2rem 0;
+      background: #050505;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .social-icons a {
+      color: #A0A0A0;
+      font-size: 1.3rem;
+      margin-left: 1.5rem;
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: var(--gold-primary);
+    }
+
+    .copyright {
+      font-size: 0.75rem;
+      color: #777;
+    }
+
+    @media (max-width: 768px) {
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      .social-icons a {
+        margin: 0 0.75rem;
+      }
+      .container {
+        padding: 0 20px;
+      }
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+      .featured-review {
+        padding: 1.5rem;
+      }
+      .featured-review .review-text {
+        font-size: 1rem;
+      }
+      .platform-badges {
+        gap: 0.8rem;
+      }
+      .platform-badge {
+        padding: 0.5rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo-text">SharpCut</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="sharpcut-studio.html">Studio</a></li>
+        <li><a href="sharpcut-services.html">Services</a></li>
+        <li><a href="sharpcut-portfolio.html">Portfolio</a></li>
+        <li><a href="sharpcut-reviews.html" class="active">Reviews</a></li>
+        <li><a href="sharpcut-reserve.html">Reserve</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1>Client Voices</h1>
+        <p>Don't take our word for it — hear from the SharpCut community</p>
+      </div>
+
+      <!-- Rating Summary -->
+      <div class="rating-summary">
+        <div class="big-rating">4.9</div>
+        <div class="stars-big">★★★★★</div>
+        <div class="rating-count">Based on 347 verified reviews</div>
+        
+        <div class="rating-bars">
+          <div class="rating-row">
+            <span class="rating-label">5 ★</span>
+            <div class="bar-container"><div class="bar-fill" style="width: 89%"></div></div>
+            <span class="rating-percent">89%</span>
+          </div>
+          <div class="rating-row">
+            <span class="rating-label">4 ★</span>
+            <div class="bar-container"><div class="bar-fill" style="width: 8%"></div></div>
+            <span class="rating-percent">8%</span>
+          </div>
+          <div class="rating-row">
+            <span class="rating-label">3 ★</span>
+            <div class="bar-container"><div class="bar-fill" style="width: 2%"></div></div>
+            <span class="rating-percent">2%</span>
+          </div>
+          <div class="rating-row">
+            <span class="rating-label">2 ★</span>
+            <div class="bar-container"><div class="bar-fill" style="width: 1%"></div></div>
+            <span class="rating-percent">1%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Platform Badges -->
+      <div class="platform-badges">
+        <div class="platform-badge">
+          <i class="fab fa-google"></i>
+          <div><span>4.9</span> <small>Google (189 reviews)</small></div>
+        </div>
+        <div class="platform-badge">
+          <i class="fab fa-yelp"></i>
+          <div><span>4.8</span> <small>Yelp (78 reviews)</small></div>
+        </div>
+        <div class="platform-badge">
+          <i class="fab fa-facebook"></i>
+          <div><span>5.0</span> <small>Facebook (80 reviews)</small></div>
+        </div>
+      </div>
+
+      <!-- Featured Review -->
+      <div class="featured-review">
+        <div class="featured-badge">⭐ FEATURED REVIEW</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"SharpCut isn't just a barbershop — it's a transformation experience. Marcus took the time to understand my hair type and face shape, then delivered the best cut of my life. The hot towel finish, the attention to detail, the atmosphere — worth every dollar. I've finally found my permanent barber."</p>
+        <div class="customer-name">— James K.</div>
+        <div class="customer-title">Marketing Director • 12+ visits</div>
+      </div>
+
+      <!-- Reviews Grid -->
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="verified-badge"><i class="fas fa-check-circle"></i> Verified</div>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Finally, a barbershop that delivers every single time. Julian gave me the cleanest skin fade I've ever had. The attention to detail is unreal — from the hot towel to the straight razor finish. Worth every penny."</p>
+          <div class="customer-name">David R.</div>
+          <div class="customer-title">Entrepreneur • 8+ visits</div>
+          <div class="review-date">2 weeks ago</div>
+        </div>
+
+        <div class="review-card">
+          <div class="verified-badge"><i class="fas fa-check-circle"></i> Verified</div>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"I've been to dozens of shops across NYC, and SharpCut is on another level. The atmosphere is premium without being pretentious. Elijah's beard sculpt transformed my look. I won't go anywhere else."</p>
+          <div class="customer-name">Michael T.</div>
+          <div class="customer-title">Creative Lead • 5+ visits</div>
+          <div class="review-date">1 month ago</div>
+        </div>
+
+        <div class="review-card">
+          <div class="verified-badge"><i class="fas fa-check-circle"></i> Verified</div>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"SharpCut isn't just a haircut — it's an experience. The consultation was thorough, the execution flawless. My executive cut lasted 4+ weeks. Highly recommend booking with Marcus."</p>
+          <div class="customer-name">Sarah L.</div>
+          <div class="customer-title">First-time client</div>
+          <div class="review-date">3 weeks ago</div>
+        </div>
+
+        <div class="review-card">
+          <div class="verified-badge"><i class="fas fa-check-circle"></i> Verified</div>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"I was nervous about trying a new barber, but the team at SharpCut made me feel welcome. Best beard trim of my life. They use premium products and actually listen to what you want."</p>
+          <div class="customer-name">Anthony S.</div>
+          <div class="customer-title">SharpClub Member</div>
+          <div class="review-date">2 months ago</div>
+        </div>
+
+        <div class="review-card">
+          <div class="verified-badge"><i class="fas fa-check-circle"></i> Verified</div>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"The SharpClub membership is a game changer. Unlimited cuts, priority booking, and the team knows my style perfectly. Worth every dollar for the consistency alone."</p>
+          <div class="customer-name">Robert P.</div>
+          <div class="customer-title">New client</div>
+          <div class="review-date">1 week ago</div>
+        </div>
+
+        <div class="review-card">
+          <div class="verified-badge"><i class="fas fa-check-circle"></i> Verified</div>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Traveled 45 minutes after a friend's recommendation. Worth the drive. The hot towel shave was incredibly relaxing, and the cut is still sharp 3 weeks later."</p>
+          <div class="customer-name">Chris W.</div>
+          <div class="customer-title">Tech Executive</div>
+          <div class="review-date">3 days ago</div>
+        </div>
+
+        <div class="review-card">
+          <div class="verified-badge"><i class="fas fa-check-circle"></i> Verified</div>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Best barber experience in Manhattan. Clean, professional, and incredibly skilled. The attention to detail on my fade was next level. Already booked my next appointment."</p>
+          <div class="customer-name">Daniel H.</div>
+          <div class="customer-title">Architect</div>
+          <div class="review-date">2 weeks ago</div>
+        </div>
+
+        <div class="review-card">
+          <div class="verified-badge"><i class="fas fa-check-circle"></i> Verified</div>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"I've recommended SharpCut to all my colleagues. The vibe is masculine and relaxing, not loud and chaotic like other shops. Plus, they serve whiskey while you wait. 10/10."</p>
+          <div class="customer-name">Marcus B.</div>
+          <div class="customer-title">Attorney</div>
+          <div class="review-date">1 month ago</div>
+        </div>
+
+        <div class="review-card">
+          <div class="verified-badge"><i class="fas fa-check-circle"></i> Verified</div>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"After trying 5 different barbers in NYC, I finally found the one. Elijah's scissor work is art. The precision, the consultation, the finish — unmatched. Never leaving."</p>
+          <div class="customer-name">Kevin T.</div>
+          <div class="customer-title">Fashion Stylist</div>
+          <div class="review-date">3 weeks ago</div>
+        </div>
+      </div>
+
+      <!-- Write Review CTA -->
+      <div class="write-review-cta">
+        <h3>Had a SharpCut experience?</h3>
+        <p>Share your story and help others discover precision grooming.</p>
+        <div>
+          <a href="#" class="btn-outline"><i class="fab fa-google"></i> Review on Google</a>
+          <a href="#" class="btn-outline"><i class="fab fa-yelp"></i> Review on Yelp</a>
+        </div>
+      </div>
+
+      <!-- Bottom CTA -->
+      <div style="text-align: center; margin: 2rem 0;">
+        <a href="sharpcut-reserve.html" class="btn-primary"><i class="fas fa-calendar-check"></i> Book Your Experience</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div class="copyright">
+        <p>© 2025 SharpCut Barbers — Bespoke Grooming Atelier. All rights reserved.</p>
+      </div>
+      <div class="social-icons">
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
+
+
